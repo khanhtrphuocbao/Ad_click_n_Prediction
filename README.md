@@ -1,27 +1,27 @@
-# Advertisement Click Prediction Using Machine Learning
-# Problem Statement
-We have an advertising dataset from a marketing agency. The goal is to develop an ML algorithm that predicts if a particular user will click on an advertisement. 
+# Ad-click prediction with Spark
 
-The dataset has 10 features:
+Predicts whether a user clicks an advertisement from browsing behaviour and demographics. The logistic regression, SVM and k-nearest-neighbours classifiers run on Apache Spark. Course project for IS405 (Big Data).
 
-• 'Daily Time Spent on Site'
+## Results
 
-• 'Age'
+From the saved outputs of [`IS405_Project.ipynb`](source%20code/IS405_Project.ipynb), on 256 held-out users:
 
-• 'Area Income'
+| Model | Accuracy | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Logistic regression | 0.969 | 0.983 | 0.951 | 0.967 |
+| k-nearest neighbours | 0.520 | 0.497 | 0.639 | 0.559 |
+| SVM | 0.477 | 0.477 | 1.000 | 0.646 |
 
-• 'Daily Internet Usage'
+Only logistic regression works. The SVM predicts "clicked" for every user, so its recall of 1.0 means nothing, and k-NN is close to guessing. Both were written by hand and use unscaled features, where area income is far larger than the other columns. That is the likely cause, but it was not tested.
 
-• 'Ad Topic Line'
+## Data
 
-• 'City'
+[`datasets/advertising.csv`](datasets/advertising.csv) has 1,000 users with time on site, age, area income, daily internet use, ad topic, city, country, gender, timestamp and the click label.
 
-• 'Male'
+## Run it
 
-• 'Country'
+Open the notebook in Google Colab, which it was written for, and point the CSV path to `datasets/advertising.csv`.
 
-• 'Timestamp'
+## Limitations
 
-• 'Clicked on Ad'
-
-'Clicked on Ad' is the categorical target feature, which has two possible values: 0 (the user didn't click) and 1 (the user clicked).
+One small dataset, one random 70/30 split and no cross-validation.
